@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pingo de Gente — Plano de Crescimento Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#1AA89A;--teal-light:#e8f7f5;--teal-mid:#7dd4cc;
+  --pink:#f472b6;--pink-light:#fdf2f8;
+  --amber:#f59e0b;--amber-light:#fffbeb;
+  --purple:#8b5cf6;--purple-light:#f5f3ff;
+  --dark:#111111;--gray:#888;--light:#f8f8f6;--white:#ffffff;
+  --serif:'DM Serif Display',serif;--sans:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#1a1a1a;font-family:var(--sans);overflow:hidden}
+.scale-wrapper{display:flex;align-items:center;justify-content:center;width:100vw;height:100vh}
+.deck{width:1280px;height:720px;position:relative;transform-origin:center center;overflow:hidden}
+.slide{position:absolute;inset:0;width:1280px;height:720px;background:var(--white);display:none;overflow:hidden}
+.slide.active{display:flex}
+.nav{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;z-index:100;background:rgba(0,0,0,.65);backdrop-filter:blur(16px);padding:9px 22px;border-radius:100px}
+.nav button{background:none;border:none;color:white;font-family:var(--sans);font-size:13px;cursor:pointer;padding:4px 10px;border-radius:100px;transition:background .2s}
+.nav button:hover{background:rgba(255,255,255,.15)}
+.counter{color:rgba(255,255,255,.45);font-size:12px;min-width:52px;text-align:center}
+.dot-nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap;max-width:300px;justify-content:center}
+.dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.22);transition:all .3s;cursor:pointer;flex-shrink:0}
+.dot.active{background:var(--teal);width:14px;border-radius:3px}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.lbl::before{content:'';width:20px;height:2px;background:currentColor;flex-shrink:0}
+.lbl.w{color:var(--teal-mid)}.lbl.w::before{background:var(--teal-mid)}
+.h1{font-family:var(--serif);font-size:54px;line-height:1.06;color:var(--dark);letter-spacing:-.02em}
+.h1 em{font-style:italic;color:var(--teal)}.h1.w{color:white}
+.body-txt{font-size:15px;font-weight:300;color:var(--gray);line-height:1.7}
+.vdiv{width:1px;background:#eee;align-self:stretch}
+.callout{background:var(--teal-light);border-left:3px solid var(--teal);padding:16px 24px;border-radius:0 8px 8px 0;font-size:14px;color:var(--dark);line-height:1.6}
+
+/* S1 */
+.s1{flex-direction:row}
+.s1-l{width:55%;display:flex;flex-direction:column;justify-content:center;padding:80px 72px}
+.s1-tag{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);margin-bottom:40px;display:flex;align-items:center;gap:8px}
+.s1-tag::before{content:'';width:24px;height:2px;background:var(--teal)}
+.s1-title{font-family:var(--serif);font-size:80px;line-height:.98;color:var(--dark);letter-spacing:-.03em;margin-bottom:10px}
+.s1-title em{color:var(--teal);font-style:italic}
+.s1-sub{font-size:15px;font-weight:300;color:var(--gray);line-height:1.6;margin-bottom:56px}
+.s1-meta span{font-size:11px;color:#bbb;letter-spacing:.05em;display:block}
+.s1-meta strong{font-size:14px;color:var(--dark);font-weight:500;display:block;margin-top:2px}
+.s1-r{width:45%;background:var(--teal);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.s1-blob{position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
+.s1-stat{text-align:center;position:relative;z-index:2;padding:18px 0}
+.s1-stat-num{font-family:var(--serif);font-size:58px;color:white;line-height:1;letter-spacing:-.03em;display:block}
+.s1-stat-lbl{font-size:11px;color:rgba(255,255,255,.6);font-weight:300;letter-spacing:.1em;text-transform:uppercase;margin-top:5px;display:block}
+.s1-hdiv{width:48px;height:1px;background:rgba(255,255,255,.18);margin:4px auto}
+
+/* DIAG */
+.s-diag{flex-direction:row}
+.diag-l{width:40%;display:flex;flex-direction:column;justify-content:center;padding:68px 56px;background:var(--dark);position:relative;overflow:hidden}
+.diag-deco{position:absolute;bottom:-70px;right:-70px;width:260px;height:260px;border-radius:50%;background:rgba(26,168,154,.1)}
+.diag-r{width:60%;display:flex;flex-direction:column;justify-content:center;padding:56px 64px;gap:16px}
+.ci{display:flex;align-items:flex-start;gap:14px}
+.ci-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;margin-top:2px}
+.ci-icon.g{background:var(--teal-light);color:var(--teal)}.ci-icon.r{background:#fde8e8;color:#d94f4f}
+.ci-text strong{display:block;font-size:13px;font-weight:500;color:var(--dark);margin-bottom:2px}
+.ci-text span{font-size:12px;color:var(--gray);font-weight:300;line-height:1.5}
+
+/* BIO */
+.cmp-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.cmp-card{background:white;border-radius:14px;padding:24px 28px}
+.cmp-card.bef{border:1.5px solid #eee}.cmp-card.aft{border:1.5px solid var(--teal)}
+.cmp-tag{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:14px;display:block}
+.cmp-tag.bef{color:#bbb}.cmp-tag.aft{color:var(--teal)}
+.bl{font-size:13px;color:var(--dark);line-height:1.85;font-weight:300}
+.bl.out{color:#bbb;text-decoration:line-through}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{background:var(--teal-light);color:var(--teal);font-size:11px;font-weight:600;padding:3px 11px;border-radius:100px}
+.pill.out{background:#f0f0f0;color:#aaa}
+
+/* LEGENDA */
+.s6{flex-direction:row}
+.s6-l{width:42%;display:flex;flex-direction:column;justify-content:center;padding:64px 56px;background:var(--dark);position:relative;overflow:hidden}
+.s6-deco{position:absolute;top:-90px;right:-90px;width:300px;height:300px;border-radius:50%;background:rgba(26,168,154,.1)}
+.s6-r{width:58%;display:flex;flex-direction:column;justify-content:center;padding:56px 60px}
+.blk{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid #f0f0f0;align-items:flex-start}
+.blk:last-child{border:none}
+.blk-n{font-family:var(--serif);font-size:28px;color:var(--teal);line-height:1;flex-shrink:0;width:30px}
+.blk-c strong{display:block;font-size:13px;font-weight:500;color:var(--dark);margin-bottom:2px}
+.blk-c span{font-size:12px;color:var(--gray);font-weight:300;line-height:1.5}
+.assin{background:var(--teal-light);border-left:3px solid var(--teal);padding:13px 16px;border-radius:0 8px 8px 0;margin-top:14px}
+.assin .al{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:7px;display:block}
+.assin p{font-size:12px;color:var(--dark);line-height:1.85;font-weight:300}
+
+/* TEMPLATES */
+.s-tmpl{flex-direction:column;justify-content:center;padding:56px 88px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.tc{background:var(--light);border-radius:12px;padding:20px 24px}
+.tc-lbl{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;display:block}
+.tc-txt{font-size:13px;color:var(--dark);line-height:1.65;font-weight:300;font-style:italic}
+.tc.hl{background:var(--teal-light);border:1.5px solid var(--teal)}
+.tc.hl .tc-txt{font-style:normal}
+.tc-dark{background:var(--dark);border-radius:12px;padding:20px 24px;grid-column:1/-1;display:flex;gap:28px}
+.tc-dark .tc-lbl{color:var(--teal-mid)}.tc-dark .tc-txt{color:rgba(255,255,255,.65)}
+
+/* PROPORCAO */
+.s10{flex-direction:row}
+.s10-l{width:48%;display:flex;flex-direction:column;justify-content:center;padding:64px 64px}
+.s10-r{width:52%;display:flex;flex-direction:column;justify-content:center;padding:64px 56px 64px 0;gap:20px}
+.pbar-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.pbar-top strong{font-size:13px;font-weight:500;color:var(--dark)}
+.pbar-pct{font-family:var(--serif);font-size:28px;color:var(--teal);line-height:1}
+.pbar{height:7px;background:#f0f0f0;border-radius:100px;overflow:hidden}
+.pbar-fill{height:100%;border-radius:100px;background:var(--teal)}
+.pbar-fill.m{background:var(--teal-mid)}.pbar-fill.li{background:#c5ede8}
+.pnote{font-size:12px;color:var(--gray);font-weight:300;margin-top:4px;line-height:1.4}
+
+/* JORNADA */
+.s11{flex-direction:column;justify-content:center;padding:60px 88px;background:var(--dark)}
+.journey{display:flex;align-items:flex-end;gap:0;margin-top:40px}
+.jstep{flex:1;text-align:center}
+.jicon{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;margin:0 auto 9px;font-size:17px}
+.jicon.ok{background:var(--teal)}
+.jlbl{font-size:11px;color:rgba(255,255,255,.55);font-weight:300;line-height:1.4}
+.jlbl strong{display:block;color:white;font-weight:500;margin-bottom:2px;font-size:12px}
+.jarr{font-size:15px;color:rgba(255,255,255,.2);flex-shrink:0;padding:0 4px;margin-bottom:22px}
+.jarr.ok{color:var(--teal)}
+.s11-note{margin-top:32px;background:rgba(26,168,154,.12);border-left:3px solid var(--teal);padding:13px 20px;border-radius:0 8px 8px 0;max-width:740px}
+.s11-note p{font-size:13px;color:rgba(255,255,255,.65);font-weight:300;line-height:1.6}
+.s11-note strong{color:white;font-weight:500}
+
+/* NUVEMSHOP */
+.s12{flex-direction:row;background:var(--light)}
+.s12-l{width:38%;background:var(--teal);display:flex;flex-direction:column;justify-content:center;padding:64px 52px;position:relative;overflow:hidden}
+.s12-l .lbl{color:rgba(255,255,255,.6)}.s12-l .lbl::before{background:rgba(255,255,255,.4)}
+.s12-price{margin-top:24px;background:rgba(255,255,255,.15);border-radius:10px;padding:14px 18px;display:inline-block}
+.s12-price span{font-size:10px;color:rgba(255,255,255,.6);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:3px}
+.s12-price strong{font-family:var(--serif);font-size:36px;color:white;line-height:1}
+.s12-price em{font-size:13px;color:rgba(255,255,255,.6);font-style:normal}
+.s12-r{width:62%;display:flex;flex-direction:column;justify-content:center;padding:56px 56px;gap:11px}
+.feat{display:flex;align-items:flex-start;gap:11px;padding:11px 14px;background:white;border-radius:9px}
+.feat-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.feat-text strong{display:block;font-size:13px;font-weight:500;color:var(--dark);margin-bottom:1px}
+.feat-text span{font-size:11px;color:var(--gray);font-weight:300}
+
+/* CHECKLIST */
+.s-ck{flex-direction:column;justify-content:center;padding:44px 88px}
+.ck-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.ck-item{display:flex;align-items:flex-start;gap:11px;padding:12px 16px;background:var(--light);border-radius:9px;border:1.5px solid transparent;transition:border-color .2s;cursor:pointer}
+.ck-item:hover{border-color:var(--teal)}
+.ck-box{width:18px;height:18px;border:2px solid #ddd;border-radius:4px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.ck-box.done{background:var(--teal);border-color:var(--teal)}
+.ck-box.done::after{content:'✓';color:white;font-size:10px;font-weight:700}
+.ck-c strong{display:block;font-size:13px;font-weight:500;color:var(--dark);margin-bottom:1px}
+.ck-c span{font-size:11px;color:var(--gray);font-weight:300;line-height:1.4}
+
+/* RESUMO */
+.s14{flex-direction:column;justify-content:center;padding:56px 88px;background:var(--dark);position:relative;overflow:hidden}
+.s14-deco{position:absolute;bottom:-120px;right:-120px;width:440px;height:440px;border-radius:50%;background:rgba(26,168,154,.07)}
+.act-cards{display:flex;gap:18px;margin-top:32px;width:100%}
+.act-c{flex:1;background:rgba(255,255,255,.05);border-radius:12px;padding:22px 22px;border:1px solid rgba(255,255,255,.07)}
+.act-c:first-child{background:var(--teal);border-color:var(--teal)}
+.act-n{font-family:var(--serif);font-size:40px;color:rgba(255,255,255,.15);line-height:1;margin-bottom:10px;display:block}
+.act-c:first-child .act-n{color:rgba(255,255,255,.25)}
+.act-t{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:white;margin-bottom:7px;display:block}
+.act-b{font-size:12px;color:rgba(255,255,255,.5);font-weight:300;line-height:1.6}
+.act-c:first-child .act-b{color:rgba(255,255,255,.75)}
+.s14-result{margin-top:24px;padding:12px 18px;background:rgba(26,168,154,.14);border-radius:7px;font-size:13px;color:var(--teal-mid);text-align:center;width:100%}
+
+/* TABELA FORMATOS */
+.fmt-table{margin-top:24px;width:100%;border-collapse:separate;border-spacing:0 8px}
+.fmt-table th{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);padding:0 16px 8px;text-align:left}
+.fmt-table td{padding:13px 16px;font-size:13px;font-weight:300;color:var(--dark);background:var(--light);line-height:1.4}
+.fmt-table td:first-child{border-radius:10px 0 0 10px;font-weight:600;font-size:13px}
+.fmt-table td:last-child{border-radius:0 10px 10px 0}
+.fmt-tag{display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;letter-spacing:.05em}
+
+/* EXEMPLOS CONTEUDO */
+.ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.ex-card{background:var(--light);border-radius:12px;padding:18px 20px;position:relative;overflow:hidden}
+.ex-card-type{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;display:block}
+.ex-card-title{font-size:13px;font-weight:500;color:var(--dark);margin-bottom:6px;line-height:1.4}
+.ex-card-desc{font-size:12px;color:var(--gray);font-weight:300;line-height:1.5;margin-bottom:10px}
+.ex-link{font-size:11px;font-weight:600;color:var(--teal);text-decoration:none;letter-spacing:.02em;display:flex;align-items:center;gap:4px}
+.ex-link:hover{text-decoration:underline}
+.ex-link::before{content:'▶';font-size:8px}
+
+/* FRASES */
+.frases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.frase-card{background:var(--light);border-radius:10px;padding:14px 16px;position:relative}
+.frase-num{font-family:var(--serif);font-size:22px;color:var(--teal);line-height:1;margin-bottom:6px;display:block;opacity:.5}
+.frase-txt{font-size:12px;color:var(--dark);font-weight:300;line-height:1.55;font-style:italic}
+
+/* REELS IDEIAS */
+.ideas-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px}
+.idea-card{border-radius:12px;padding:20px 22px;position:relative;overflow:hidden}
+.idea-icon{font-size:22px;margin-bottom:8px;display:block}
+.idea-title{font-size:13px;font-weight:600;color:var(--dark);margin-bottom:6px}
+.idea-desc{font-size:12px;color:var(--gray);font-weight:300;line-height:1.5;margin-bottom:8px}
+.idea-example{font-size:11px;font-style:italic;color:var(--teal);font-weight:400;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="scale-wrapper">
+<div class="deck" id="deck">
+
+<!-- S1 CAPA -->
+<div class="slide s1 active" data-slide="1">
+  <div class="s1-l">
+    <div class="s1-tag">Plano de Crescimento Digital</div>
+    <h1 class="s1-title">Pingo<br>de <em>Gente</em></h1>
+    <p class="s1-sub">Instagram + Loja Virtual<br>Estratégia e Plano de Ação — Maio 2026</p>
+    <div class="s1-meta"><span>Perfil analisado</span><strong>@pingoodegente_oficial</strong></div>
+  </div>
+  <div class="s1-r">
+    <div class="s1-blob" style="width:380px;height:380px;top:-90px;right:-90px"></div>
+    <div class="s1-blob" style="width:220px;height:220px;bottom:30px;left:-50px"></div>
+    <div style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center">
+      <div class="s1-stat"><span class="s1-stat-num">123<span style="font-size:34px">mil</span></span><span class="s1-stat-lbl">seguidores reais</span></div>
+      <div class="s1-hdiv"></div>
+      <div class="s1-stat"><span class="s1-stat-num">6<span style="font-size:34px">mil+</span></span><span class="s1-stat-lbl">kits entregues</span></div>
+      <div class="s1-hdiv"></div>
+      <div class="s1-stat"><span class="s1-stat-num" style="font-size:34px">Recife</span><span class="s1-stat-lbl">para todo o Brasil</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S2 CONTEXTO -->
+<div class="slide" style="flex-direction:column;justify-content:center;padding:68px 96px" data-slide="2">
+  <div class="lbl">Contexto</div>
+  <h2 class="h1" style="font-size:50px;max-width:640px">O problema não é <em>audiência.</em><br>É conversão.</h2>
+  <p class="body-txt" style="max-width:560px;margin-top:14px;font-size:14px">Com 123 mil seguidores e R$&nbsp;2.000/mês em anúncios, o tráfego já existe. O que falta é um destino que capture as vendas — sem depender do atendimento manual.</p>
+  <div style="display:flex;gap:36px;margin-top:36px;align-items:stretch">
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--serif);font-size:46px;color:var(--teal);line-height:1;letter-spacing:-.03em">123<span style="font-size:26px">mil</span></span><span style="font-size:11px;color:var(--gray);font-weight:300">seguidores</span></div>
+    <div class="vdiv"></div>
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--serif);font-size:46px;color:var(--dark);line-height:1;letter-spacing:-.03em">~65</span><span style="font-size:11px;color:var(--gray);font-weight:300">bolsas/mês vendidas</span></div>
+    <div class="vdiv"></div>
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--serif);font-size:46px;color:var(--dark);line-height:1;letter-spacing:-.03em">R$2k</span><span style="font-size:11px;color:var(--gray);font-weight:300">anúncios/mês</span></div>
+    <div class="vdiv"></div>
+    <div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:var(--serif);font-size:28px;color:var(--dark);line-height:1.2;letter-spacing:-.02em">WhatsApp</span><span style="font-size:11px;color:var(--gray);font-weight:300">único canal de venda</span></div>
+  </div>
+  <div class="callout" style="max-width:620px;margin-top:28px;font-size:13px"><strong>Prioridade agora:</strong> melhorar o conteúdo do Instagram para converter mais com a audiência que já existe.</div>
+</div>
+
+<!-- S3 O QUE FUNCIONA -->
+<div class="slide s-diag" data-slide="3">
+  <div class="diag-l">
+    <div class="lbl w">Diagnóstico</div>
+    <h2 class="h1 w" style="font-size:44px">O que está <em style="color:var(--teal-mid)">funcionando</em></h2>
+    <p style="font-size:13px;color:rgba(255,255,255,.45);font-weight:300;margin-top:12px;line-height:1.6">Pontos fortes a preservar e potencializar.</p>
+    <div class="diag-deco"></div>
+  </div>
+  <div class="diag-r">
+    <div class="ci"><div class="ci-icon g">✓</div><div class="ci-text"><strong>Rosto da marca com presença real</strong><span>A dona aparece com naturalidade — isso cria conexão genuína e é o maior ativo do perfil.</span></div></div>
+    <div class="ci"><div class="ci-icon g">✓</div><div class="ci-text"><strong>Reels de empreendedorismo com alta tração</strong><span>Chegam a 8.893 views — muito acima da média do segmento.</span></div></div>
+    <div class="ci"><div class="ci-icon g">✓</div><div class="ci-text"><strong>Produto instagramável e diferenciado</strong><span>Personalização com nome, temas exclusivos, acabamento premium. A mãe tira foto e compartilha.</span></div></div>
+    <div class="ci"><div class="ci-icon g">✓</div><div class="ci-text"><strong>Destaques organizados por categoria</strong><span>Feedback, Bastidores, Perguntas — estrutura já existe, só precisa de ajuste.</span></div></div>
+    <div class="ci"><div class="ci-icon g">✓</div><div class="ci-text"><strong>Mais de 6.000 kits entregues</strong><span>Prova social poderosa que está subutilizada nas legendas e na bio.</span></div></div>
+  </div>
+</div>
+
+<!-- S4 GARGALOS -->
+<div class="slide s-diag" data-slide="4">
+  <div class="diag-l">
+    <div class="lbl w">Diagnóstico</div>
+    <h2 class="h1 w" style="font-size:44px">Onde estão os <em style="color:#e87c7c">gargalos</em></h2>
+    <p style="font-size:13px;color:rgba(255,255,255,.45);font-weight:300;margin-top:12px;line-height:1.6">O que impede a audiência de virar venda.</p>
+    <div class="diag-deco"></div>
+  </div>
+  <div class="diag-r">
+    <div class="ci"><div class="ci-icon r">✕</div><div class="ci-text"><strong>Funil termina no WhatsApp</strong><span>Cliente interessada manda mensagem → espera atendimento → demora → compra no concorrente.</span></div></div>
+    <div class="ci"><div class="ci-icon r">✕</div><div class="ci-text"><strong>Legendas cruas, sem estrutura</strong><span>Nenhuma legenda direciona para ação. Preço solto, sem contexto de valor.</span></div></div>
+    <div class="ci"><div class="ci-icon r">✕</div><div class="ci-text"><strong>Conteúdo de empreendedorismo sem ponte</strong><span>Atrai quem quer empreender, não quem quer comprar bolsa maternidade.</span></div></div>
+    <div class="ci"><div class="ci-icon r">✕</div><div class="ci-text"><strong>Bio genérica</strong><span>"Bolsas de qualidade com preços que cabem no bolso" — poderia ser qualquer loja.</span></div></div>
+    <div class="ci"><div class="ci-icon r">✕</div><div class="ci-text"><strong>Só Reels — sem diversificação de formato</strong><span>Carrossel e foto também convertem bem nesse nicho. O perfil não usa.</span></div></div>
+  </div>
+</div>
+
+<!-- S5 BIO -->
+<div class="slide" style="flex-direction:column;justify-content:center;padding:52px 86px;background:var(--light)" data-slide="5">
+  <div class="lbl">Melhoria 1</div>
+  <h2 class="h1" style="font-size:42px">Bio e Destaques</h2>
+  <div class="cmp-row">
+    <div class="cmp-card bef">
+      <span class="cmp-tag bef">Atual — genérica</span>
+      <div class="bl out">Empreendedor(a)</div>
+      <div class="bl out">🇧🇷 Mais de 6.000 kits enviados para todo Brasil</div>
+      <div class="bl out">👜 Bolsas de qualidade com preços que cabem no seu bolso!</div>
+      <div class="bl out">WhatsApp 👇</div>
+      <div style="margin-top:14px;font-size:10px;color:#bbb;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Destaques atuais</div>
+      <div class="pills"><span class="pill out">FEEDBAC...</span><span class="pill out">BASTIDO...</span><span class="pill out">PERGUN...</span><span class="pill out">KIT XAN...</span></div>
+    </div>
+    <div class="cmp-card aft">
+      <span class="cmp-tag aft">Sugerida — diferenciada</span>
+      <div class="bl"><strong>🎀 Bolsas maternidade personalizadas com o nome do seu bebê</strong></div>
+      <div class="bl">📦 Mais de 6.000 kits entregues para todo o Brasil</div>
+      <div class="bl">✂️ Fazemos do jeitinho que você imaginou</div>
+      <div class="bl">👇 Peça aqui</div>
+      <div style="margin-top:14px;font-size:10px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Destaques sugeridos</div>
+      <div class="pills"><span class="pill">CLIENTES</span><span class="pill">KITS</span><span class="pill">TEMAS</span><span class="pill">PEDIDOS</span><span class="pill">EU</span><span class="pill">ENVIOS</span><span class="pill">DÚVIDAS</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- S6 LEGENDA -->
+<div class="slide s6" data-slide="6">
+  <div class="s6-l">
+    <div class="s6-deco"></div>
+    <div class="lbl w">Melhoria 2</div>
+    <h2 class="h1 w" style="font-size:42px">Estrutura de Legenda Padrão</h2>
+    <p style="font-size:13px;color:rgba(255,255,255,.5);font-weight:300;margin-top:12px;line-height:1.6">4 blocos. Os 3 primeiros mudam. O quarto é fixo em <strong style="color:white">todos</strong> os posts.</p>
+  </div>
+  <div class="s6-r">
+    <div class="blk"><div class="blk-n">1</div><div class="blk-c"><strong>Gancho emocional</strong><span>Primeira linha que conecta o produto a um sentimento da mãe. Precisa parar o scroll.</span></div></div>
+    <div class="blk"><div class="blk-n">2</div><div class="blk-c"><strong>Corpo</strong><span>2 a 3 linhas sobre o produto, tema, personalização ou o que está acontecendo.</span></div></div>
+    <div class="blk"><div class="blk-n">3</div><div class="blk-c"><strong>Prova social ou CTA leve</strong><span>Número de kits entregues, depoimento curto ou convite suave para ação.</span></div></div>
+    <div class="assin">
+      <span class="al">Assinatura fixa — nunca sai</span>
+      <p>📦 Enviamos para todo o Brasil<br>🎀 Fazemos do jeitinho que você imaginou<br>📲 Peça pelo link na bio ou chama no WhatsApp<br><strong>Pingo de Gente | Bolsas Maternidade Personalizadas</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- S7 TEMPLATE PRODUTO -->
+<div class="slide s-tmpl" data-slide="7">
+  <div class="lbl">Template 1 de 3</div>
+  <h2 class="h1" style="font-size:40px">Post de <em>Produto</em></h2>
+  <div class="tgrid">
+    <div class="tc"><span class="tc-lbl">Gancho</span><p class="tc-txt">"Seu bebê ainda nem nasceu e já tem o nome escolhido com amor. ✨"</p></div>
+    <div class="tc"><span class="tc-lbl">Corpo</span><p class="tc-txt">O Kit Safari é o queridinho das mamães que querem um tema clássico com personalidade. Cada detalhe escolhido por você: tema, cor, nome e iniciais.</p></div>
+    <div class="tc"><span class="tc-lbl">Prova social</span><p class="tc-txt">"Mais de 6.000 famílias já escolheram a gente para esse momento."</p></div>
+    <div class="tc hl"><span class="tc-lbl">Objetivo</span><p class="tc-txt">Gerar desejo e intenção de compra. O produto aparece em contexto emocional — não só foto estática com preço.</p></div>
+  </div>
+</div>
+
+<!-- S8 TEMPLATE BASTIDORES -->
+<div class="slide s-tmpl" data-slide="8">
+  <div class="lbl">Template 2 de 3</div>
+  <h2 class="h1" style="font-size:40px">Post de <em>Bastidores</em></h2>
+  <div class="tgrid">
+    <div class="tc"><span class="tc-lbl">Gancho</span><p class="tc-txt">"Mais uma leva de kits pronta pra voar pro Brasil inteiro. 📦"</p></div>
+    <div class="tc"><span class="tc-lbl">Corpo</span><p class="tc-txt">Cada caixa que sai daqui chega na casa de uma mamãe que escolheu cada detalhe com cuidado. Isso é o que faz tudo valer.</p></div>
+    <div class="tc"><span class="tc-lbl">CTA leve</span><p class="tc-txt">"O seu pode ser o próximo."</p></div>
+    <div class="tc hl"><span class="tc-lbl">Objetivo</span><p class="tc-txt">Construir confiança e humanizar a marca. Mostrar que existe alguém real por trás de cada envio.</p></div>
+  </div>
+</div>
+
+<!-- S9 TEMPLATE EMPREENDEDORISMO -->
+<div class="slide s-tmpl" data-slide="9">
+  <div class="lbl">Template 3 de 3</div>
+  <h2 class="h1" style="font-size:36px">Post de Empreendedorismo — <em>com ajuste</em></h2>
+  <div class="tgrid" style="grid-template-columns:1fr;gap:14px;margin-top:18px">
+    <div class="tc-dark">
+      <div style="flex:1"><span class="tc-lbl" style="color:var(--teal-mid)">Problema atual</span><p class="tc-txt" style="color:rgba(255,255,255,.6)">A frase motiva, o vídeo para, a pessoa vai embora sem saber o que a loja vende.</p></div>
+      <div style="width:1px;background:rgba(255,255,255,.1);align-self:stretch"></div>
+      <div style="flex:1"><span class="tc-lbl" style="color:var(--teal-mid)">Com o ajuste</span><p class="tc-txt" style="color:rgba(255,255,255,.6)">"Cada pedido que entra é uma mamãe do Brasil inteiro confiando no meu trabalho. É isso que me faz continuar."</p></div>
+    </div>
+    <div class="tc hl"><span class="tc-lbl">A regra de ouro</span><p class="tc-txt" style="font-style:normal;font-size:13px;line-height:1.6">Sempre amarrar à história <strong>específica dela</strong>: não "empreendedora genérica", mas <strong>a mulher que cuida de cada kit, de cada pedido personalizado, para mamães de todo o Brasil</strong>.</p></div>
+  </div>
+</div>
+
+<!-- S10 TABELA DE FORMATOS -->
+<div class="slide" style="flex-direction:column;justify-content:center;padding:52px 88px" data-slide="10">
+  <div class="lbl">Diversificação de Formatos</div>
+  <h2 class="h1" style="font-size:42px">Equilíbrio de <em>tipos de post</em></h2>
+  <table class="fmt-table">
+    <thead><tr>
+      <th>Formato</th><th>Frequência</th><th>O que postar</th><th>Por que funciona</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="fmt-tag" style="background:var(--teal-light);color:var(--teal)">🎬 Reels</span></td>
+        <td>2x por semana</td>
+        <td>Produto sendo manuseado (abrindo compartimentos, mostrando espaço, detalhes), unboxing, bastidores, empreendedorismo amarrado à loja</td>
+        <td>Alto alcance orgânico — aparece para quem ainda não segue</td>
+      </tr>
+      <tr>
+        <td><span class="fmt-tag" style="background:var(--pink-light);color:var(--pink)">🖼️ Carrossel</span></td>
+        <td>2x por semana</td>
+        <td>Produto com detalhes e fotos de uso real, mix de foto + vídeo curto no mesmo carrossel, comparativo de temas, guia "qual kit escolher"</td>
+        <td>Maior tempo de engajamento — salvar e compartilhar alimenta o algoritmo</td>
+      </tr>
+      <tr>
+        <td><span class="fmt-tag" style="background:var(--amber-light);color:var(--amber)">📸 Foto única</span></td>
+        <td>1x por semana</td>
+        <td>Close no produto personalizado, detalhe do acabamento, foto com mamãe e bebê (cliente real)</td>
+        <td>Rápido de produzir, forte em estética — aparece no feed de quem já segue</td>
+      </tr>
+      <tr>
+        <td><span class="fmt-tag" style="background:var(--purple-light);color:var(--purple)">📖 Stories</span></td>
+        <td>Diário</td>
+        <td>Produto com preço e link direto pro WhatsApp, bastidores do dia, pedidos chegando, enquete de temas, depoimentos de clientes</td>
+        <td>Venda direta e diária — quem já segue vê o produto, o preço e já pode pedir</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="callout" style="margin-top:20px;font-size:13px"><strong>5 posts por semana no feed:</strong> 2 Reels + 2 Carrosseis + 1 Foto. Stories todos os dias com produto, preço e link do WhatsApp.</div>
+</div>
+
+<!-- S11 PROPORCAO CONTEUDO -->
+<div class="slide s10" data-slide="11">
+  <div class="s10-l">
+    <div class="lbl">Estratégia de Conteúdo</div>
+    <h2 class="h1" style="font-size:46px">Proporção <em>ideal</em></h2>
+    <p class="body-txt" style="max-width:420px;margin-top:12px;font-size:14px">Reequilibrar garante que cada post tenha um caminho claro do interesse à compra.</p>
+    <div class="callout" style="max-width:420px;margin-top:24px;font-size:13px">Empreendedorismo infla views mas atrai quem <strong>não compra bolsa</strong>.</div>
+  </div>
+  <div class="s10-r">
+    <div><div class="pbar-top"><strong>Produto e personalização</strong><span class="pbar-pct">50%</span></div><div class="pbar"><div class="pbar-fill" style="width:50%"></div></div><p class="pnote">Produto em contexto emocional — não foto estática com preço.</p></div>
+    <div><div class="pbar-top"><strong>Bastidores e rotina</strong><span class="pbar-pct">30%</span></div><div class="pbar"><div class="pbar-fill m" style="width:30%"></div></div><p class="pnote">Pedidos chegando, kits prontos, dia a dia real da loja.</p></div>
+    <div><div class="pbar-top"><strong>Empreendedorismo amarrado à loja</strong><span class="pbar-pct">20%</span></div><div class="pbar"><div class="pbar-fill li" style="width:20%"></div></div><p class="pnote">História específica — não narrativa genérica de "negócio próprio".</p></div>
+  </div>
+</div>
+
+<!-- S12 REELS DE GRAVIDA E OBJECOES -->
+<div class="slide" style="flex-direction:column;justify-content:center;padding:48px 80px" data-slide="12">
+  <div class="lbl">Ideias de Reels</div>
+  <h2 class="h1" style="font-size:38px">Grávidas, emoção e <em>quebra de objeções</em></h2>
+  <div class="ideas-grid">
+    <div class="idea-card" style="background:var(--teal-light)">
+      <span class="idea-icon">🎒</span>
+      <div class="idea-title">Ela abre a bolsa e mostra tudo</div>
+      <div class="idea-desc">Ela mesma grava: abre cada compartimento, mostra o que cabe, demonstra o espaço real. Câmera na mão, produto na frente. Sem roteiro, só mostrando.</div>
+      <div class="idea-example">"Falaram que não cabia tudo. Filma ela abrindo tudo e mostrando cada detalhe."</div>
+    </div>
+    <div class="idea-card" style="background:var(--pink-light)">
+      <span class="idea-icon">💭</span>
+      <div class="idea-title">Reflexão sentimental</div>
+      <div class="idea-desc">Vídeo simples, câmera parada. Ela fala: "Cada kit que a gente envia vai estar na primeira foto do bebê, na chegada do hospital. Isso é muito sério pra mim."</div>
+      <div class="idea-example">Quebra a percepção de "só produto" e cria vínculo emocional real com a audiência.</div>
+    </div>
+    <div class="idea-card" style="background:var(--amber-light)">
+      <span class="idea-icon">🎒</span>
+      <div class="idea-title">"Kit maternidade facilita muito"</div>
+      <div class="idea-desc">Ela grava mostrando na prática: abre cada compartimento, organiza o que uma mãe precisa no hospital, demonstra o espaço real. Simples, direto, produto na câmera.</div>
+      <div class="idea-example">"Não é luxo. É a diferença entre chegar no hospital organizada ou revirar tudo na bolsa com bebê no colo."</div>
+    </div>
+    <div class="idea-card" style="background:var(--purple-light)">
+      <span class="idea-icon">📦</span>
+      <div class="idea-title">"Bolsa maternidade não é funcional"</div>
+      <div class="idea-desc">Mostrar ao vivo: fralda, lenço, mamadeira, pomada, trocador — tudo organizado por compartimento. Produto sendo manuseado na câmera.</div>
+      <div class="idea-example">"Não cabe tudo? Vem ver." — mão na bolsa, câmera acompanhando cada bolso.</div>
+    </div>
+  </div>
+</div>
+
+<!-- S14 FRASES EMPREENDEDORISMO -->
+<div class="slide" style="flex-direction:column;justify-content:center;padding:44px 80px;background:var(--light)" data-slide="13">
+  <div class="lbl">Banco de Frases</div>
+  <h2 class="h1" style="font-size:36px">15 frases para Reels de <em>empreendedora</em></h2>
+  <p style="font-size:12px;color:var(--gray);font-weight:300;margin-top:6px;margin-bottom:0">Todas amarradas à história real da loja — sem romantizar, sem clichê.</p>
+  <div class="frases-grid">
+    <div class="frase-card"><span class="frase-num">01</span><p class="frase-txt">"Cada pedido que chega é uma mamãe do Brasil confiando no meu trabalho. Não tem preço."</p></div>
+    <div class="frase-card"><span class="frase-num">02</span><p class="frase-txt">"Eu não vendo bolsa. Eu cuido de um detalhe do momento mais especial da vida de uma mãe."</p></div>
+    <div class="frase-card"><span class="frase-num">03</span><p class="frase-txt">"Às vezes uma mãe manda mensagem dizendo que o kit chegou perfeito e que chorou quando abriu. Não trabalho por elogio. Mas não vou mentir que não é gostoso."</p></div>
+    <div class="frase-card"><span class="frase-num">04</span><p class="frase-txt">"Trabalho sob demanda. Cada kit é único. Não existe estoque aqui — existe cuidado."</p></div>
+    <div class="frase-card"><span class="frase-num">05</span><p class="frase-txt">"De Recife para o Brasil inteiro. Já foram mais de 6.000 kits. E cada um com um nome diferente."</p></div>
+    <div class="frase-card"><span class="frase-num">06</span><p class="frase-txt">"Tem dia que é puxado. Mas quando chega o feedback de uma mamãe com o bebê no colo, entendo tudo."</p></div>
+    <div class="frase-card"><span class="frase-num">07</span><p class="frase-txt">"Não existe atalho para um produto personalizado. A atenção ao detalhe é o produto."</p></div>
+    <div class="frase-card"><span class="frase-num">08</span><p class="frase-txt">"Tem dia que é só eu e os pedidos. Sem glamour, sem filtro. Mas com a certeza de que estou construindo algo que é meu."</p></div>
+    <div class="frase-card"><span class="frase-num">09</span><p class="frase-txt">"Ninguém vê as mensagens e os pedidos às 22h, a cabeça que não desliga pensando em cada mamãe. O negócio próprio tem muita dedicação."</p></div>
+    <div class="frase-card"><span class="frase-num">10</span><p class="frase-txt">"O nome do bebê já foi escolhido com tanto amor. Faz sentido ele aparecer também no kit."</p></div>
+    <div class="frase-card"><span class="frase-num">11</span><p class="frase-txt">"Não tenho sócio. Não tenho investidor. Tenho cada mamãe que confiou no meu trabalho."</p></div>
+    <div class="frase-card"><span class="frase-num">12</span><p class="frase-txt">"Cuido de cada pedido como se fosse o único do dia. Mesmo quando tem vinte."</p></div>
+    <div class="frase-card"><span class="frase-num">13</span><p class="frase-txt">"Todo mundo disse que não dava. 6.000 kits depois, sigo sem entender o que não dava."</p></div>
+    <div class="frase-card"><span class="frase-num">14</span><p class="frase-txt">"Meu negócio nasceu da vontade de fazer algo que importasse de verdade. Uma bolsa com o nome do bebê importa."</p></div>
+    <div class="frase-card"><span class="frase-num">15</span><p class="frase-txt">"Não é sobre acordar cedo ou dormir tarde. É sobre não abrir mão da qualidade no que entrego para cada futura mamãe."</p></div>
+  </div>
+</div>
+
+<!-- S15 CHECKLIST INSTAGRAM -->
+<div class="slide s-ck" data-slide="14">
+  <div class="lbl">Plano de Ação</div>
+  <h2 class="h1" style="font-size:38px">Checklist do <em>Instagram</em></h2>
+  <p style="font-size:12px;color:var(--gray);font-weight:300;margin-top:4px">Ações para implementar agora. Clique para marcar como feito.</p>
+  <div class="ck-grid">
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Atualizar a bio com o novo texto</strong><span>Trocar para a versão diferenciada com a personalização em destaque.</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Revisar todos os destaques</strong><span>Renomear para nomes curtos e remover destaques antigos que não fazem mais sentido.</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Aplicar a assinatura fixa em todos os novos posts</strong><span>📦 + 🎀 + 📲 + Pingo de Gente | Bolsas Maternidade Personalizadas.</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Criar o primeiro carrossel (foto + vídeo)</strong><span>"Qual tema combina com você?" — mix de fotos e vídeo curto por tema, CTA no último slide.</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Gravar Reels de quebra de objeção com as mães</strong><span>"Kit não vale a pena", "não cabe tudo", "não é funcional" — responder na prática, manuseando a bolsa.</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Criar destaque CLIENTES atualizado</strong><span>Juntar prints e vídeos de clientes num destaque só com feedbacks reais.</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Postar Stories diários</strong><span>Produto com preço e link do WhatsApp, bastidores do dia, pedidos chegando, kits prontos.</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Gravar Reels de empreendedorismo com as novas frases</strong><span>Usar o banco de 15 frases — uma por semana, sempre amarrada à história da loja.</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Revisar legendas dos últimos posts ativos</strong><span>Adicionar a assinatura fixa nos posts que ainda aparecem no feed.</span></div></div>
+  </div>
+</div>
+
+<!-- S16 JORNADA LOJA -->
+<div class="slide s11" data-slide="15">
+  <div class="lbl w">Próximo Passo</div>
+  <h2 class="h1 w" style="font-size:44px;max-width:580px">Por que a loja virtual é o <em style="color:var(--teal-mid)">próximo passo</em></h2>
+  <div class="journey">
+    <div class="jstep"><div class="jicon">📱</div><div class="jlbl"><strong>Vê o Reels</strong>fica interessada</div></div>
+    <div class="jarr">→</div>
+    <div class="jstep"><div class="jicon">🔗</div><div class="jlbl"><strong>Clica no link</strong>da bio</div></div>
+    <div class="jarr">→</div>
+    <div class="jstep" style="opacity:.35"><div class="jicon">💬</div><div class="jlbl"><strong>Manda mensagem</strong>aguarda atendimento</div></div>
+    <div class="jarr" style="color:rgba(255,80,80,.35)">→</div>
+    <div class="jstep" style="opacity:.25"><div class="jicon">⏳</div><div class="jlbl"><strong>Demora</strong>perde o interesse</div></div>
+    <div class="jarr" style="color:rgba(255,80,80,.35)">→</div>
+    <div class="jstep" style="opacity:.2"><div class="jicon">🏃</div><div class="jlbl"><strong>Compra</strong>no concorrente</div></div>
+    <div class="jarr ok">→</div>
+    <div class="jstep"><div class="jicon ok">🛍️</div><div class="jlbl"><strong>Com a loja</strong>finaliza sozinha na hora</div></div>
+  </div>
+  <div class="s11-note">
+    <p>Na pesquisa que fiz em lojas com audiência similar, <strong>todas têm site próprio</strong>. Não apenas para facilitar a venda, mas para ter uma estrutura mais robusta: captar dados dos clientes, entender o comportamento de compra e melhorar os resultados de venda continuamente. <strong>O site não substitui o WhatsApp — ele fortalece o conteúdo e faz converter mais.</strong></p>
+  </div>
+</div>
+
+<!-- S17 CHECKLIST NUVEMSHOP -->
+<div class="slide s-ck" data-slide="16">
+  <div class="lbl">Quando chegar a hora</div>
+  <h2 class="h1" style="font-size:38px">Checklist: Loja na <em>Nuvemshop</em></h2>
+  <p style="font-size:12px;color:var(--gray);font-weight:300;margin-top:4px">Do zero à loja no ar em 1 a 2 dias.</p>
+  <div class="ck-grid">
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Criar conta na Nuvemshop</strong><span>nuvemshop.com.br — plano gratuito para começar, sem cartão.</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Registrar domínio próprio</strong><span>pingoodegente.com.br no Registro.br — R$&nbsp;40/ano.</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Configurar identidade visual</strong><span>Logo, cores tiffany, nome da loja. Painel visual, sem designer.</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Conectar Mercado Pago</strong><span>Pix, cartão e boleto habilitados automaticamente.</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Instalar Melhor Envio</strong><span>Frete calculado no checkout para todo o Brasil.</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Cadastrar os 5 produtos mais vendidos</strong><span>Fotos, descrição, preço e campo "Nome do bebê".</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Gravar Reels de lançamento</strong><span>Mostrar o site, o processo de compra e a personalização.</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Adicionar o link do site na bio do Instagram</strong><span>Incluir ao lado do WhatsApp — não substitui, complementa. Penúltima ação.</span></div></div>
+    <div class="ck-item" onclick="tck(this)"><div class="ck-box"></div><div class="ck-c"><strong>Configurar a Sacolinha do Instagram</strong><span>Ativar o Instagram Shopping e vincular os produtos da loja aos posts e Reels. Última ação.</span></div></div>
+  </div>
+</div>
+
+<!-- S18 RESUMO -->
+<div class="slide s14" data-slide="17">
+  <div class="s14-deco"></div>
+  <div class="lbl w">Resumo</div>
+  <h2 class="h1 w" style="font-size:46px;max-width:560px">As 3 ações de <em style="color:var(--teal-mid)">maior impacto</em></h2>
+  <div class="act-cards">
+    <div class="act-c"><span class="act-n">1</span><span class="act-t">Bio + Destaques + Assinatura</span><p class="act-b">Ajustes rápidos que mudam como qualquer visitante percebe a loja. Implementar esta semana.</p></div>
+    <div class="act-c"><span class="act-n">2</span><span class="act-t">Diversificar formatos</span><p class="act-b">Incluir carrossel 2x/semana com produto e detalhes. Reels de quebra de objeção gravados por ela.</p></div>
+    <div class="act-c"><span class="act-n">3</span><span class="act-t">Reequilibrar o conteúdo</span><p class="act-b">50/30/20. Empreendedorismo sempre amarrado à história real da loja e dos pedidos.</p></div>
+  </div>
+  <div class="s14-result">Mesma audiência de 123 mil seguidores — muito mais conversão com o conteúdo certo.</div>
+</div>
+
+</div></div>
+
+<div class="nav">
+  <button onclick="prev()">← Anterior</button>
+  <div class="dot-nav" id="dn"></div>
+  <span class="counter" id="ct">1 / 17</span>
+  <button onclick="next()">Próximo →</button>
+</div>
+
+<script>
+const T=17;let c=1;
+function scale(){const w=document.querySelector('.scale-wrapper'),d=document.getElementById('deck');const s=Math.min(w.clientWidth/1280,w.clientHeight/720)*.93;d.style.transform=`scale(${s})`}
+function buildDots(){const n=document.getElementById('dn');for(let i=1;i<=T;i++){const d=document.createElement('div');d.className='dot'+(i===1?' active':'');d.onclick=()=>go(i);n.appendChild(d)}}
+function go(n){document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));document.querySelector(`[data-slide="${n}"]`).classList.add('active');document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i+1===n));document.getElementById('ct').textContent=`${n} / ${T}`;c=n}
+function next(){if(c<T)go(c+1)}
+function prev(){if(c>1)go(c-1)}
+function tck(el){el.querySelector('.ck-box').classList.toggle('done')}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown')next();if(e.key==='ArrowLeft'||e.key==='ArrowUp')prev()});
+window.addEventListener('resize',scale);
+buildDots();scale();
+</script>
+</body>
+</html>
